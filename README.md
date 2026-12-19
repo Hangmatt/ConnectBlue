@@ -14,6 +14,12 @@ Pair your device in **System Settings → Bluetooth**. Open `headcon.xcodeproj` 
 
 The **Headcon Release** scheme bundles the widget inside `Headcon.app`. You can run `./Release/headcon --help` from the repository root without installing the CLI.
 
+## Install from Release
+
+Quit Headcon, then run `./install.sh` from the repository root. The installer uses the prebuilt files in `Release/`, so you can skip the Xcode build.
+
+The installer asks for confirmation and administrator access. It copies the app and bundled widget to `/Applications/Headcon.app`, the CLI to `/usr/local/bin/headcon`, and the manual to `/usr/local/share/man/man1/headcon.1`. These copies replace existing installations, including CLI and manual symlinks. Use `./install.sh --yes` to skip confirmation.
+
 ## Set up the desktop widget
 
 1. Open Headcon, click **Check Bluetooth Access**, and allow access when prompted.
@@ -23,7 +29,7 @@ The **Headcon Release** scheme bundles the widget inside `Headcon.app`. You can 
 
 Both audio options default to on. **Switch Audio Output** selects the device after connecting. Turn it off to let macOS handle routing. **Restore Previous Output** switches back to the remembered non-Bluetooth output if the selected device is still the active output when disconnected.
 
-## Install the CLI and manual
+## Link the CLI and manual for development
 
 Select the **headcon** scheme, open **Product → Scheme → Edit Scheme → Run → Info**, set **Build Configuration** to **Release**, and build with ⌘B. Only this scheme runs the [installer](scripts/install-release.sh) after a Release build. It may ask for administrator access.
 

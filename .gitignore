@@ -5,7 +5,8 @@
 .Trashes/
 
 # Local build products and Swift Package Manager cache
-/Release/
+/Release/*.swiftmodule/
+/Release/*.appex/
 /Build/
 DerivedData/
 .build/
