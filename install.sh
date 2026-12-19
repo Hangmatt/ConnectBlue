@@ -6,20 +6,35 @@ app=/Applications/Headcon.app
 cli=/usr/local/bin/headcon
 manual=/usr/local/share/man/man1/headcon.1
 
-echo "Headcon installer"
+echo "=== Headcon Setup ==="
+usage="Usage: $0 [install|uninstall] [--yes]"
+action=""
 case "${1:-}" in
-    -h|--help) echo "Usage: $0 [--yes]  (install from $release)"; exit 0 ;;
-    ""|--yes) ;;
-    *) echo "Usage: $0 [--yes]" >&2; exit 2 ;;
+    -h|--help) echo "$usage"; echo "--yes skips confirmation and defaults to install."; exit 0 ;;
+    install|uninstall) action=$1; shift ;;
+    --yes) action=install ;;
 esac
-if (( $# > 1 )); then
-    echo "Usage: $0 [--yes]" >&2
+if (( $# > 1 )) || [[ $# == 1 && $1 != --yes ]]; then
+    echo "$usage" >&2
     exit 2
 fi
 
-if [[ ! -x "$release/Headcon.app/Contents/MacOS/Headcon" ||
+while [[ -z "$action" ]]; do
+    echo "1) Install Headcon"
+    echo "2) Uninstall Headcon"
+    echo "Q) Quit"
+    read -r -p "Choose an option [1/2/Q]: " choice || choice=q
+    case "$choice" in
+        1|i|I|install) action=install ;;
+        2|u|U|uninstall) action=uninstall ;;
+        q|Q|"") echo "Setup cancelled."; exit 0 ;;
+        *) echo "Please enter 1, 2, or Q." ;;
+    esac
+done
+
+if [[ "$action" == install && ( ! -x "$release/Headcon.app/Contents/MacOS/Headcon" ||
       ! -x "$release/Headcon.app/Contents/PlugIns/headcon WidgetExtension.appex/Contents/MacOS/headcon WidgetExtension" ||
-      ! -x "$release/headcon" || ! -f "$release/headcon.1" ]]; then
+      ! -x "$release/headcon" || ! -f "$release/headcon.1" ) ]]; then
     echo "Error: Missing or non-executable release files in $release." >&2
     echo "Check out the complete Release folder from Git or rebuild Headcon Release in Xcode." >&2
     exit 1
@@ -31,19 +46,38 @@ if [[ -L "$app" || ( -e "$app" && ! -f "$app/Contents/MacOS/Headcon" ) ||
     exit 1
 fi
 
-printf 'Installing from %s\nExisting copies and CLI links will be replaced at\n  %s\n  %s\n  %s\n' "$release" "$app" "$cli" "$manual"
+if [[ "$action" == install ]]; then
+    echo "Installing from $release"
+    echo "Existing copies and links will be replaced at"
+else
+    if [[ ! -e "$app" && ! -e "$cli" && ! -L "$cli" && ! -e "$manual" && ! -L "$manual" ]]; then
+        echo "Headcon is already uninstalled."
+        exit 0
+    fi
+    echo "Settings and logs will be kept."
+    echo "The following items will be removed if present"
+fi
+printf '  %s\n' "$app" "$cli" "$manual"
 if [[ ${1:-} != --yes ]]; then
-    read -r -p "Quit Headcon before continuing. Install now? [y/N] " answer || answer=n
+    read -r -p "Quit Headcon before continuing. Proceed with $action? [y/N] " answer || answer=n
     case "$answer" in
         y|Y|yes|Yes|YES) ;;
-        *) echo "Installation cancelled."; exit 0 ;;
+        *) echo "Setup cancelled."; exit 0 ;;
     esac
 fi
 
-trap 'echo "Installation failed. Check the error above." >&2' ERR
+trap 'echo "Headcon $action failed. Check the error above." >&2' ERR
 if (( EUID != 0 )); then
     echo "Administrator access is required."
     sudo -v
+fi
+
+if [[ "$action" == uninstall ]]; then
+    echo "Removing Headcon, its widget, the command-line tool, and the manual..."
+    sudo rm -rf "$app"
+    sudo rm -f "$cli" "$manual"
+    echo "Headcon uninstalled. Settings and logs were kept."
+    exit 0
 fi
 
 echo "Installing Headcon and its widget..."

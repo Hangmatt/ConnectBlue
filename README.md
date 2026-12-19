@@ -14,11 +14,11 @@ Pair your device in **System Settings → Bluetooth**. Open `headcon.xcodeproj` 
 
 The **Headcon Release** scheme bundles the widget inside `Headcon.app`. You can run `./Release/headcon --help` from the repository root without installing the CLI.
 
-## Install from Release
+## Install or uninstall Headcon
 
-Quit Headcon, then run `./install.sh` from the repository root. The installer uses the prebuilt files in `Release/`, so you can skip the Xcode build.
+Quit Headcon, then run `./install.sh` from the repository root. Choose **1** to install from the prebuilt files in `Release/`, **2** to uninstall, or **Q** to quit. Uninstalling works without `Release/` and keeps your settings and logs.
 
-The installer asks for confirmation and administrator access. It copies the app and bundled widget to `/Applications/Headcon.app`, the CLI to `/usr/local/bin/headcon`, and the manual to `/usr/local/share/man/man1/headcon.1`. These copies replace existing installations, including CLI and manual symlinks. Use `./install.sh --yes` to skip confirmation.
+Setup asks for confirmation and administrator access. It installs or removes the app and bundled widget at `/Applications/Headcon.app`, the CLI at `/usr/local/bin/headcon`, and the manual at `/usr/local/share/man/man1/headcon.1`. Installation replaces existing copies and CLI or manual symlinks. To skip the menu and confirmation, run `./install.sh install --yes` or `./install.sh uninstall --yes`. The shortcut `./install.sh --yes` still installs Headcon.
 
 ## Set up the desktop widget
 
