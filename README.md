@@ -8,6 +8,10 @@ It uses:
 
 > Platform: macOS
 
+## Release products
+
+Select **Headcon Release** in Xcode and press **⌘B**. Open the `Release/` folder beside `headcon.xcodeproj` to access `Headcon.app`, the `headcon` CLI, `headcon WidgetExtension.appex`, and their debug symbols. The app already includes the widget. This build leaves the system-wide CLI installation unchanged.
+
 ## Desktop widget
 
 On macOS 26.3 or later, run the **HeadconApp** scheme in Xcode and click **Check Bluetooth Access**. Allow Bluetooth access when prompted. Pair your headphones or speakers in System Settings first.

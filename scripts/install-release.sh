@@ -4,16 +4,19 @@ set -eu
 
 product="$TARGET_BUILD_DIR/$EXECUTABLE_PATH"
 [ -x "$product" ] || exit 0
-release="$PROJECT_DIR/bin/headcon"
-manual="$PROJECT_DIR/bin/headcon.1"
+release_dir="$PROJECT_DIR/Release"
+release="$release_dir/headcon"
+manual="$release_dir/headcon.1"
 
-# Replace the executable atomically, even when the link is already current.
-mkdir -p "$PROJECT_DIR/bin"
-temporary=$(mktemp "$PROJECT_DIR/bin/.headcon.XXXXXX")
-trap 'rm -f "$temporary"' EXIT
-cp "$product" "$temporary"
-chmod 755 "$temporary"
-mv -f "$temporary" "$release"
+# Normal Release builds already write here. Only copy from alternate build paths.
+mkdir -p "$release_dir"
+if [ ! "$product" -ef "$release" ]; then
+    temporary=$(mktemp "$release_dir/.headcon.XXXXXX")
+    trap 'rm -f "$temporary"' EXIT
+    cp "$product" "$temporary"
+    chmod 755 "$temporary"
+    mv -f "$temporary" "$release"
+fi
 echo "Installed $release"
 
 /usr/bin/install -m 644 "$PROJECT_DIR/man/headcon.1" "$manual"

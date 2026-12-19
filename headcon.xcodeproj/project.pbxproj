@@ -11,7 +11,7 @@
 		7B23609A2F7BB653003BAADD /* IOBluetooth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7BED6B162E7D6E110059D09D /* IOBluetooth.framework */; };
 		7B2360A32F7BBBF6003BAADD /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7B2360A22F7BBBF6003BAADD /* WidgetKit.framework */; };
 		7B2360A52F7BBBF6003BAADD /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7B2360A42F7BBBF6003BAADD /* SwiftUI.framework */; };
-		AC0000000000000000000008 /* headcon WidgetExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 7B2360A12F7BBBF6003BAADD /* headcon WidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AC0000000000000000000008 /* headcon WidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7B2360A12F7BBBF6003BAADD /* headcon WidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -34,21 +34,21 @@
 			);
 			runOnlyForDeploymentPostprocessing = 1;
 		};
-		AC0000000000000000000003 /* Embed App Extensions */ = {
+		AC0000000000000000000003 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				AC0000000000000000000008 /* headcon WidgetExtension.appex in Embed App Extensions */,
+				AC0000000000000000000008 /* headcon WidgetExtension.appex in Embed Foundation Extensions */,
 			);
-			name = "Embed App Extensions";
+			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		7B17A35530D6DDC900C06B9A /* fn-toggle 2.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "fn-toggle 2.sh"; sourceTree = "<group>"; };
+		7B17A35530D6DDC900C06B9A /* fn-toggle.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "fn-toggle.sh"; sourceTree = "<group>"; };
 		7B2360A12F7BBBF6003BAADD /* headcon WidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "headcon WidgetExtension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		7B2360A22F7BBBF6003BAADD /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		7B2360A42F7BBBF6003BAADD /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
@@ -123,7 +123,7 @@
 				AC0000000000000000000005 /* Host */,
 				AC0000000000000000000007 /* Shared */,
 				AC0000000000000000000006 /* Headcon.app */,
-				7B17A35530D6DDC900C06B9A /* fn-toggle 2.sh */,
+				7B17A35530D6DDC900C06B9A /* fn-toggle.sh */,
 				7BED6B0D2E7D6CB40059D09D /* headcon */,
 				7B2360A62F7BBBF6003BAADD /* headcon Widget */,
 				7BED6B152E7D6E110059D09D /* Frameworks */,
@@ -198,7 +198,8 @@
 			buildConfigurationList = AC0000000000000000000001 /* Build configuration list for PBXNativeTarget "HeadconApp" */;
 			buildPhases = (
 				AC0000000000000000000002 /* Sources */,
-				AC0000000000000000000003 /* Embed App Extensions */,
+				AC0000000000000000000003 /* Embed Foundation Extensions */,
+				7B17A3E530D6F95E00C06B9A /* Resources */,
 			);
 			buildRules = (
 			);
@@ -224,7 +225,7 @@
 					New,
 				);
 				LastSwiftUpdateCheck = 2640;
-				LastUpgradeCheck = 2720;
+				LastUpgradeCheck = 2730;
 				TargetAttributes = {
 					7B2360A02F7BBBF6003BAADD = {
 						CreatedOnToolsVersion = 26.4;
@@ -256,6 +257,13 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		7B17A3E530D6F95E00C06B9A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7B23609F2F7BBBF6003BAADD /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -310,9 +318,9 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = TDAW6DUT5V;
 				ENABLE_APP_SANDBOX = YES;
-				ENABLE_RESOURCE_ACCESS_BLUETOOTH = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = YES;
 				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
 				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
 				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
@@ -360,9 +368,9 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = TDAW6DUT5V;
 				ENABLE_APP_SANDBOX = YES;
-				ENABLE_RESOURCE_ACCESS_BLUETOOTH = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = YES;
 				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
 				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
 				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
@@ -498,6 +506,7 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CONFIGURATION_BUILD_DIR = "$(PROJECT_DIR)/Release";
 				COPY_PHASE_STRIP = NO;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
@@ -513,7 +522,6 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				INSTALL_PATH = /usr/local/bin/;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
@@ -586,6 +594,7 @@
 				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
 				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
 				ENABLE_RESOURCE_ACCESS_PHOTO_LIBRARY = NO;
+				INSTALL_PATH = /usr/local/bin/;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 0.50;
 				OTHER_LDFLAGS = (
@@ -614,14 +623,21 @@
 		AC0000000000000000000009 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "-";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = TDAW6DUT5V;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = HeadCon;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Headcon needs Bluetooth access to list and connect paired audio devices.";
 				MACOSX_DEPLOYMENT_TARGET = 26.3;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hangmatt.headcon.app;
 				PRODUCT_NAME = Headcon;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
@@ -629,14 +645,22 @@
 		AC000000000000000000000A /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "-";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = TDAW6DUT5V;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = HeadCon;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Headcon needs Bluetooth access to list and connect paired audio devices.";
 				MACOSX_DEPLOYMENT_TARGET = 26.3;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hangmatt.headcon.app;
 				PRODUCT_NAME = Headcon;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
