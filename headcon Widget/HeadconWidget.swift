@@ -1,6 +1,6 @@
 //
-//  ConnectBlue_Widget.swift
-//  ConnectBlue Widget
+//  HeadconWidget.swift
+//  headcon Widget
 //
 //  Created by Matthijs on 31/03/2026.
 //
@@ -41,7 +41,7 @@ struct SimpleEntry: TimelineEntry {
     let configuration: ConfigurationAppIntent
 }
 
-struct ConnectBlue_WidgetEntryView : View {
+struct HeadconWidgetEntryView : View {
     var entry: Provider.Entry
 
     var body: some View {
@@ -55,12 +55,12 @@ struct ConnectBlue_WidgetEntryView : View {
     }
 }
 
-struct ConnectBlue_Widget: Widget {
-    let kind: String = "ConnectBlue_Widget"
+struct HeadconWidget: Widget {
+    let kind: String = "headcon_widget"
 
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: kind, intent: ConfigurationAppIntent.self, provider: Provider()) { entry in
-            ConnectBlue_WidgetEntryView(entry: entry)
+            HeadconWidgetEntryView(entry: entry)
                 .containerBackground(.fill.tertiary, for: .widget)
         }
     }

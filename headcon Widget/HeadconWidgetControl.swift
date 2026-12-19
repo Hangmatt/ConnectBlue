@@ -1,6 +1,6 @@
 //
-//  ConnectBlue_WidgetControl.swift
-//  ConnectBlue Widget
+//  HeadconWidgetControl.swift
+//  headcon Widget
 //
 //  Created by Matthijs on 31/03/2026.
 //
@@ -9,8 +9,8 @@ import AppIntents
 import SwiftUI
 import WidgetKit
 
-struct ConnectBlue_WidgetControl: ControlWidget {
-    static let kind: String = "com.hangmatt.ConnectBlue Widget"
+struct HeadconWidgetControl: ControlWidget {
+    static let kind: String = "com.hangmatt.headcon.widget"
 
     var body: some ControlWidgetConfiguration {
         AppIntentControlConfiguration(
@@ -30,7 +30,7 @@ struct ConnectBlue_WidgetControl: ControlWidget {
     }
 }
 
-extension ConnectBlue_WidgetControl {
+extension HeadconWidgetControl {
     struct Value {
         var isRunning: Bool
         var name: String
@@ -38,12 +38,12 @@ extension ConnectBlue_WidgetControl {
 
     struct Provider: AppIntentControlValueProvider {
         func previewValue(configuration: TimerConfiguration) -> Value {
-            ConnectBlue_WidgetControl.Value(isRunning: false, name: configuration.timerName)
+            HeadconWidgetControl.Value(isRunning: false, name: configuration.timerName)
         }
 
         func currentValue(configuration: TimerConfiguration) async throws -> Value {
             let isRunning = true // Check if the timer is running
-            return ConnectBlue_WidgetControl.Value(isRunning: isRunning, name: configuration.timerName)
+            return HeadconWidgetControl.Value(isRunning: isRunning, name: configuration.timerName)
         }
     }
 }

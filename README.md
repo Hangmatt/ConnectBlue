@@ -1,4 +1,4 @@
-# ConnectBlue
+# headcon
 
 A small macOS utility that connects to a specific Bluetooth audio device and (once connected) switches the system’s default audio output to that device.
 
@@ -28,34 +28,39 @@ When you have a favorite Bluetooth headset or speaker, macOS doesn’t always re
 - If you package this as a sandboxed app, ensure the proper Bluetooth entitlements/usage descriptions.
 - `IOBluetooth` is a legacy framework but remains commonly used on macOS for classic Bluetooth device control. For BLE-only scenarios, `CoreBluetooth` is typical, but audio profiles (A2DP/HFP) are classic Bluetooth and managed at the system level.
 
-## Setup
-1. Open the project in Xcode.
-2. Update the configuration constants at the top of the example (see below):
-   - `deviceAddress`: the Bluetooth MAC address of your device (format like `01-23-45-67-89-AB`).
-   - `deviceName`: the expected display name of the device as reported to CoreAudio.
-   - `connectTimeout`: how long to wait for a connection before giving up.
-   - `pollInterval`: how frequently to poll the connection state.
+## CLI usage
 
-> Tip: You can find the MAC address from the Bluetooth debug logs or third-party tools. Many UI surfaces in recent macOS versions do not display MAC addresses directly.
+Run `headcon` in Terminal to list paired Bluetooth audio devices. Enter a number and press Return to select a device, or enter `q` to cancel. Explicit targets and quiet mode skip the prompt. Outside Terminal, the graphical picker shows a scrollable list when a choice is needed.
 
-## Usage
-The simplest usage is to build and run the tool. If the device is reachable, it attempts to connect and then make it the default audio output.
+- `headcon -w` remembers the selection for future runs.
+- `headcon --disconnect` or `headcon -dc` disconnects only the current Bluetooth output without prompting. If you supply `-d` or `-m`, the current output must match.
+- headcon remembers the last non-Bluetooth output it sees before connecting or disconnecting, even without `-w`. If that output is unavailable, it keeps the current non-Bluetooth output or selects another available non-Bluetooth output.
+- `headcon -d "Headphones"` targets a unique paired name directly.
+- `headcon -m 01:23:45:67:89:AB` targets a paired address directly.
+- Add `-o "Output Name"` to specify the CoreAudio output name.
+- Use `--show` for connected Bluetooth audio devices and the current default output, `--stored` for saved settings, or `--help` for usage.
 
-- If your target includes argument parsing, consider adding flags like:
-  - `--address 01-23-45-67-89-AB`
-  - `--name "Device Name"`
-  - `--timeout 20`
-  - `--poll-interval 0.5`
+After the connection request returns, the CLI waits up to 20 seconds for Bluetooth and another 10 seconds for the audio output. It rechecks connectivity before switching and verifies the default output. A temporary HUD displays “Device name connected” or “Connection Failed” for 1.5 seconds. Details are logged to `~/Library/Logs/headcon.log`.
 
-If argument parsing is not implemented, edit the constants in the source before building.
+## Apple Shortcuts on macOS
 
-## How it works (high level)
-1. Convert the MAC address string into an `IOBluetoothDeviceAddress` and look up the device.
-2. If not already connected, call `openConnection()` and poll until the device reports `isConnected()` or the timeout expires.
-3. Query CoreAudio for the default output device; verify it’s Bluetooth and the name matches the expected one.
-4. If not already default, set the system default output to the target device via `AudioObjectSetPropertyData`.
+Use the installed Release build. Run `headcon -w` in Terminal to remember your headphones, then check the saved address with `headcon --stored`.
 
-## Full example (Swift)
+Create two shortcuts in the Shortcuts app. Add **Run Shell Script** to each, select **zsh**, and paste the corresponding line. The same commands are in the project's `Shortcuts/` folder.
+
+| Shortcut name | Shell script |
+|---|---|
+| Headcon Connect | `/usr/local/bin/headcon --quiet` |
+| Headcon Disconnect | `/usr/local/bin/headcon --quiet --disconnect` |
+
+If prompted, allow running scripts in Shortcuts settings and grant Bluetooth access. Add **Show Result** to display the command output, or pass it to the next action.
+
+Connect uses the saved address. Disconnect targets only the current Bluetooth output and restores the previous non-Bluetooth output. To require the same device, append `-d "Studio Headphones"` or `-m 01:23:45:67:89:AB` to both commands. Quiet mode (`--quiet` or `-q`) skips the picker, progress messages, and status overlay. Errors go to standard error and stop the shell action.
+
+## Original standalone Swift example
+
+This older example illustrates the underlying APIs. See `headcon/main.swift` for the current CLI and its connection checks.
+
 ```swift
 import Foundation
 import IOBluetooth

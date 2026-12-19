@@ -1,6 +1,6 @@
 	//
 	//  AppIntent.swift
-	//  ConnectBlue Widget
+	//  headcon Widget
 	//
 	//  Created by Matthijs on 31/03/2026.
 	//

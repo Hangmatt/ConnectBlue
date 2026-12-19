@@ -26,38 +26,38 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		7B2360A12F7BBBF6003BAADD /* ConnectBlue WidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "ConnectBlue WidgetExtension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		7B17A35530D6DDC900C06B9A /* fn-toggle 2.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "fn-toggle 2.sh"; sourceTree = "<group>"; };
+		7B2360A12F7BBBF6003BAADD /* headcon WidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "headcon WidgetExtension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		7B2360A22F7BBBF6003BAADD /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		7B2360A42F7BBBF6003BAADD /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
-		7B64EB732EEEE53F0058030A /* ConnectBlue */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = ConnectBlue; sourceTree = BUILT_PRODUCTS_DIR; };
+		7B64EB732EEEE53F0058030A /* headcon */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = headcon; sourceTree = BUILT_PRODUCTS_DIR; };
 		7B8E6D4A2E9123FF001DE0EB /* README.md */ = {isa = PBXFileReference; explicitFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
-		7B8E6D4C2E912C42001DE0EB /* ConnectBlue v0.1345(Alpha) */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.executable"; path = "ConnectBlue v0.1345(Alpha)"; sourceTree = "<group>"; };
 		7BED6B162E7D6E110059D09D /* IOBluetooth.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOBluetooth.framework; path = System/Library/Frameworks/IOBluetooth.framework; sourceTree = SDKROOT; };
 		7BED6B182E7D6E220059D09D /* CoreAudio.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreAudio.framework; path = System/Library/Frameworks/CoreAudio.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		7B2360B22F7BBBF8003BAADD /* Exceptions for "ConnectBlue Widget" folder in "ConnectBlue WidgetExtension" target */ = {
+		7B2360B22F7BBBF8003BAADD /* Exceptions for "headcon Widget" folder in "headcon WidgetExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
-			target = 7B2360A02F7BBBF6003BAADD /* ConnectBlue WidgetExtension */;
+			target = 7B2360A02F7BBBF6003BAADD /* headcon WidgetExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		7B2360A62F7BBBF6003BAADD /* ConnectBlue Widget */ = {
+		7B2360A62F7BBBF6003BAADD /* headcon Widget */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				7B2360B22F7BBBF8003BAADD /* Exceptions for "ConnectBlue Widget" folder in "ConnectBlue WidgetExtension" target */,
+				7B2360B22F7BBBF8003BAADD /* Exceptions for "headcon Widget" folder in "headcon WidgetExtension" target */,
 			);
-			path = "ConnectBlue Widget";
+			path = "headcon Widget";
 			sourceTree = "<group>";
 		};
-		7BED6B0D2E7D6CB40059D09D /* ConnectBlue */ = {
+		7BED6B0D2E7D6CB40059D09D /* headcon */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = ConnectBlue;
+			path = headcon;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -87,13 +87,13 @@
 		7BED6B022E7D6CB40059D09D = {
 			isa = PBXGroup;
 			children = (
-				7BED6B0D2E7D6CB40059D09D /* ConnectBlue */,
-				7B2360A62F7BBBF6003BAADD /* ConnectBlue Widget */,
+				7B17A35530D6DDC900C06B9A /* fn-toggle 2.sh */,
+				7BED6B0D2E7D6CB40059D09D /* headcon */,
+				7B2360A62F7BBBF6003BAADD /* headcon Widget */,
 				7BED6B152E7D6E110059D09D /* Frameworks */,
 				7B8E6D4A2E9123FF001DE0EB /* README.md */,
-				7B8E6D4C2E912C42001DE0EB /* ConnectBlue v0.1345(Alpha) */,
-				7B64EB732EEEE53F0058030A /* ConnectBlue */,
-				7B2360A12F7BBBF6003BAADD /* ConnectBlue WidgetExtension.appex */,
+				7B64EB732EEEE53F0058030A /* headcon */,
+				7B2360A12F7BBBF6003BAADD /* headcon WidgetExtension.appex */,
 			);
 			sourceTree = "<group>";
 		};
@@ -111,9 +111,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		7B2360A02F7BBBF6003BAADD /* ConnectBlue WidgetExtension */ = {
+		7B2360A02F7BBBF6003BAADD /* headcon WidgetExtension */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 7B2360B32F7BBBF8003BAADD /* Build configuration list for PBXNativeTarget "ConnectBlue WidgetExtension" */;
+			buildConfigurationList = 7B2360B32F7BBBF8003BAADD /* Build configuration list for PBXNativeTarget "headcon WidgetExtension" */;
 			buildPhases = (
 				7B23609D2F7BBBF6003BAADD /* Sources */,
 				7B23609E2F7BBBF6003BAADD /* Frameworks */,
@@ -124,18 +124,18 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				7B2360A62F7BBBF6003BAADD /* ConnectBlue Widget */,
+				7B2360A62F7BBBF6003BAADD /* headcon Widget */,
 			);
-			name = "ConnectBlue WidgetExtension";
+			name = "headcon WidgetExtension";
 			packageProductDependencies = (
 			);
-			productName = "ConnectBlue WidgetExtension";
-			productReference = 7B2360A12F7BBBF6003BAADD /* ConnectBlue WidgetExtension.appex */;
+			productName = "headcon WidgetExtension";
+			productReference = 7B2360A12F7BBBF6003BAADD /* headcon WidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
-		7BED6B0A2E7D6CB40059D09D /* ConnectBlue */ = {
+		7BED6B0A2E7D6CB40059D09D /* headcon */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 7BED6B122E7D6CB40059D09D /* Build configuration list for PBXNativeTarget "ConnectBlue" */;
+			buildConfigurationList = 7BED6B122E7D6CB40059D09D /* Build configuration list for PBXNativeTarget "headcon" */;
 			buildPhases = (
 				7BED6B072E7D6CB40059D09D /* Sources */,
 				7BED6B082E7D6CB40059D09D /* Frameworks */,
@@ -146,13 +146,13 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				7BED6B0D2E7D6CB40059D09D /* ConnectBlue */,
+				7BED6B0D2E7D6CB40059D09D /* headcon */,
 			);
-			name = ConnectBlue;
+			name = headcon;
 			packageProductDependencies = (
 			);
-			productName = ConnectBlue;
-			productReference = 7B64EB732EEEE53F0058030A /* ConnectBlue */;
+			productName = headcon;
+			productReference = 7B64EB732EEEE53F0058030A /* headcon */;
 			productType = "com.apple.product-type.tool";
 		};
 /* End PBXNativeTarget section */
@@ -166,7 +166,7 @@
 					New,
 				);
 				LastSwiftUpdateCheck = 2640;
-				LastUpgradeCheck = 2620;
+				LastUpgradeCheck = 2720;
 				TargetAttributes = {
 					7B2360A02F7BBBF6003BAADD = {
 						CreatedOnToolsVersion = 26.4;
@@ -176,7 +176,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 7BED6B062E7D6CB40059D09D /* Build configuration list for PBXProject "ConnectBlue" */;
+			buildConfigurationList = 7BED6B062E7D6CB40059D09D /* Build configuration list for PBXProject "headcon" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -190,8 +190,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				7BED6B0A2E7D6CB40059D09D /* ConnectBlue */,
-				7B2360A02F7BBBF6003BAADD /* ConnectBlue WidgetExtension */,
+				7BED6B0A2E7D6CB40059D09D /* headcon */,
+				7B2360A02F7BBBF6003BAADD /* headcon WidgetExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -236,7 +236,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = TDAW6DUT5V;
 				ENABLE_APP_SANDBOX = NO;
-				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
 				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
 				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
@@ -244,8 +244,8 @@
 				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
 				ENABLE_RESOURCE_ACCESS_PHOTO_LIBRARY = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "ConnectBlue Widget/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "ConnectBlue Widget";
+				INFOPLIST_FILE = "headcon Widget/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "headcon Widget";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -254,7 +254,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.3;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.hangmatt.ConnectBlue-Widget";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.hangmatt.headcon-Widget";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
@@ -284,7 +284,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = TDAW6DUT5V;
 				ENABLE_APP_SANDBOX = NO;
-				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
 				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
 				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
@@ -292,8 +292,8 @@
 				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
 				ENABLE_RESOURCE_ACCESS_PHOTO_LIBRARY = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "ConnectBlue Widget/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "ConnectBlue Widget";
+				INFOPLIST_FILE = "headcon Widget/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "headcon Widget";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -302,7 +302,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.3;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.hangmatt.ConnectBlue-Widget";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.hangmatt.headcon-Widget";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
@@ -435,6 +435,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				INSTALL_PATH = /usr/local/bin/;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
@@ -452,11 +453,12 @@
 				AUTOMATION_APPLE_EVENTS = NO;
 				CLANG_USE_OPTIMIZATION_PROFILE = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = TDAW6DUT5V;
 				ENABLE_APP_SANDBOX = NO;
-				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
 				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
 				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
@@ -464,7 +466,7 @@
 				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
 				ENABLE_RESOURCE_ACCESS_PHOTO_LIBRARY = NO;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.8;
+				MARKETING_VERSION = 0.50;
 				OTHER_LDFLAGS = (
 					"-framework",
 					CoreAudio,
@@ -473,7 +475,7 @@
 					"-framework",
 					AudioToolbox,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.hangmatt.connectblue;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hangmatt.headcon;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
@@ -494,11 +496,12 @@
 				AUTOMATION_APPLE_EVENTS = NO;
 				CLANG_USE_OPTIMIZATION_PROFILE = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = TDAW6DUT5V;
 				ENABLE_APP_SANDBOX = NO;
-				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
 				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
 				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
@@ -506,7 +509,7 @@
 				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
 				ENABLE_RESOURCE_ACCESS_PHOTO_LIBRARY = NO;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.8;
+				MARKETING_VERSION = 0.50;
 				OTHER_LDFLAGS = (
 					"-framework",
 					CoreAudio,
@@ -515,7 +518,7 @@
 					"-framework",
 					AudioToolbox,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.hangmatt.connectblue;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hangmatt.headcon;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
@@ -533,7 +536,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		7B2360B32F7BBBF8003BAADD /* Build configuration list for PBXNativeTarget "ConnectBlue WidgetExtension" */ = {
+		7B2360B32F7BBBF8003BAADD /* Build configuration list for PBXNativeTarget "headcon WidgetExtension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				7B2360B42F7BBBF8003BAADD /* Debug */,
@@ -542,7 +545,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		7BED6B062E7D6CB40059D09D /* Build configuration list for PBXProject "ConnectBlue" */ = {
+		7BED6B062E7D6CB40059D09D /* Build configuration list for PBXProject "headcon" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				7BED6B102E7D6CB40059D09D /* Debug */,
@@ -551,7 +554,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		7BED6B122E7D6CB40059D09D /* Build configuration list for PBXNativeTarget "ConnectBlue" */ = {
+		7BED6B122E7D6CB40059D09D /* Build configuration list for PBXNativeTarget "headcon" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				7BED6B132E7D6CB40059D09D /* Debug */,

@@ -1,0 +1,139 @@
+.Dd December 19, 2026
+.Dt HEADCON 1
+.Os
+.Sh NAME
+.Nm headcon
+.Nd connect or disconnect Bluetooth audio devices and switch the default output
+.Sh SYNOPSIS
+.Nm
+.Op Fl q
+.Op Fl dc
+.Op Fl w
+.Op Fl m Ar address
+.Op Fl d Ar device
+.Op Fl o Ar output
+.Nm
+.Op Fl dc
+.Op Fl w
+.Op Ar address Op Ar device Op Ar output
+.Nm
+.Fl -show
+.Nm
+.Fl -stored
+.Nm
+.Fl -help
+.Sh DESCRIPTION
+.Nm
+connects a paired Bluetooth audio device and verifies that macOS uses it
+as the default audio output.
+Run it in a macOS desktop session with Bluetooth access enabled.
+.Pp
+In an interactive terminal without an explicit target or quiet mode,
+enter a number to choose a paired audio device, or
+.Cm q
+to cancel.
+Disconnecting never prompts for a selection.
+.Pp
+When connecting outside a terminal without an explicit target,
+.Nm
+prefers the current Bluetooth output, then the saved device if connected,
+then the only connected audio device.
+If the choice is ambiguous, a scrollable list shows connected devices.
+If none are connected, the connect command lists paired audio devices.
+Cancelling leaves the audio output unchanged.
+.Sh OPTIONS
+.Bl -tag -width Ds
+.It Fl q , Fl -quiet
+Suppress progress messages, the device picker, and the status overlay.
+Connect to the saved address by default.
+When disconnecting, use only the current Bluetooth output.
+Use
+.Fl d
+or
+.Fl m
+to select a particular device.
+Success writes a result line to standard output.
+Failures write to standard error and return a nonzero exit status.
+.It Fl m Ar address , Fl -mac Ar address
+Select a paired device by its 12 hexadecimal digits, optionally separated
+into pairs by colons or hyphens.
+The address takes precedence over the device name.
+Aliases are
+.Fl a
+and
+.Fl -address .
+.It Fl d Ar device , Fl -device Ar device
+Select a unique paired name, ignoring case.
+Aliases are
+.Fl n ,
+.Fl -name ,
+and
+.Fl -host .
+.It Fl o Ar output , Fl -output Ar output
+Require the specified CoreAudio output name when connecting.
+Quote names containing spaces.
+.It Fl dc , Fl -disconnect
+Disconnect only the current Bluetooth output and restore the last
+non-Bluetooth output
+observed by
+.Nm .
+If unavailable, keep the current non-Bluetooth output or select another
+available non-Bluetooth output.
+The current output must be Bluetooth and match any supplied name or address.
+The command fails if the device is already disconnected or no suitable
+output is available.
+.It Fl w , Fl -write
+Save the selected address, device name, and output name.
+Aliases are
+.Fl S
+and
+.Fl -save .
+.It Fl -show
+List connected Bluetooth audio devices with their names and addresses,
+and show the current default audio output without changing it.
+.It Fl -stored
+Print the defaults without changing Bluetooth connections.
+With
+.Fl w ,
+save the supplied settings first.
+.It Fl h , Fl -help
+Print usage and examples.
+Also accepts
+.Fl ?
+and the command
+.Cm help .
+.El
+.Sh FILES
+.Bl -tag -width Ds
+.It Pa "~/Library/Application Support/headcon/settings.plist"
+Device defaults and the last observed non-Bluetooth output identifier.
+The identifier is remembered even without
+.Fl w .
+.It Pa ~/Library/Logs/headcon.log
+Timestamped connection results and errors.
+.El
+.Sh EXIT STATUS
+.Bl -tag -width Ds
+.It 0
+Success or cancellation in the device picker.
+.It 1
+Device, audio routing, or settings failure.
+.It 2
+Invalid command-line arguments.
+.El
+.Sh EXAMPLES
+Connect by name and remember the selection:
+.Pp
+.Dl headcon -d \(dqStudio Headphones\(dq -w
+.Pp
+Connect by address with a specific output name:
+.Pp
+.Dl headcon -m 01:23:45:67:89:AB -o \(dqStudio Audio\(dq
+.Pp
+Disconnect and restore the previous output:
+.Pp
+.Dl headcon --disconnect
+.Pp
+Disconnect only if the current Bluetooth output matches the given device:
+.Pp
+.Dl headcon -dc -d \(dqStudio Headphones\(dq
