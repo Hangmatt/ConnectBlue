@@ -1,4 +1,24 @@
+# macOS Finder metadata and AppleDouble files
+.DS_*
+._*
+.Spotlight-V100/
+.Trashes/
+
+# Local build products and Swift Package Manager cache
 /Release/
 /Build/
-.DS_Store
+DerivedData/
+.build/
+*.dSYM/
+*.dSYM.zip
+*.xcarchive/
+*.xcresult/
+
+# Per-user Xcode settings. Keep shared schemes under version control.
 xcuserdata/
+*.xcuserstate
+
+# Local signing credentials
+*.p12
+*.mobileprovision
+*.provisionprofile

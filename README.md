@@ -1,253 +1,76 @@
-# headcon
+# Headcon
 
-A small macOS utility that connects to a specific Bluetooth audio device and (once connected) switches the system’s default audio output to that device.
+Connect paired Bluetooth headphones or speakers and switch your Mac’s audio output from a desktop widget, Terminal, or Apple Shortcuts. The widget and command-line tool keep separate device preferences.
 
-It uses:
-- `IOBluetooth` to locate and connect to a device by MAC address
-- `CoreAudio` to read and set the system default output device
+## Build and run
 
-> Platform: macOS
+Pair your device in **System Settings → Bluetooth**. Open `headcon.xcodeproj` in Xcode and choose a shared scheme.
 
-## Release products
+| Scheme | Minimum macOS | What to do |
+| --- | --- | --- |
+| HeadconApp | 26.3 | Press ⌘R to open the setup app and register the bundled widget. |
+| headcon | 26.0 | Build the CLI. The default Debug build leaves system links alone. |
+| Headcon Release | 26.3 | Press ⌘B to build the app, widget, CLI, and debug symbols in `Release/` beside the project. |
 
-Select **Headcon Release** in Xcode and press **⌘B**. Open the `Release/` folder beside `headcon.xcodeproj` to access `Headcon.app`, the `headcon` CLI, `headcon WidgetExtension.appex`, and their debug symbols. The app already includes the widget. This build leaves the system-wide CLI installation unchanged.
+The **Headcon Release** scheme bundles the widget inside `Headcon.app`. You can run `./Release/headcon --help` from the repository root without installing the CLI.
 
-## Desktop widget
+## Set up the desktop widget
 
-On macOS 26.3 or later, run the **HeadconApp** scheme in Xcode and click **Check Bluetooth Access**. Allow Bluetooth access when prompted. Pair your headphones or speakers in System Settings first.
+1. Open Headcon, click **Check Bluetooth Access**, and allow access when prompted.
+2. Control-click the desktop, choose **Edit Widgets**, and add Headcon.
+3. Control-click the widget, choose **Edit Widget**, and select a paired device. Add another widget for each additional device.
+4. Click the widget to connect or disconnect. Each click checks the current connection. Changes made elsewhere appear on the next WidgetKit refresh.
 
-Control-click the desktop, choose **Edit Widgets**, and add Headcon. Control-click the widget and choose **Edit Widget** to select a paired device. Add a separate widget for each device.
+Both audio options default to on. **Switch Audio Output** selects the device after connecting. Turn it off to let macOS handle routing. **Restore Previous Output** switches back to the remembered non-Bluetooth output if the selected device is still the active output when disconnected.
 
-Click the widget to toggle the selected connection. **Switch Audio Output** selects that device after connecting. Turning it off leaves routing to macOS, which may switch automatically. **Restore Previous Output** reselects the non-Bluetooth output remembered at connection time if the headphones were still the active output when disconnected. Both options default to on. Widget choices are independent of CLI settings.
+## Install the CLI and manual
 
-External connection changes appear on the next WidgetKit refresh. Each click checks the current connection before acting.
+Select the **headcon** scheme, open **Product → Scheme → Edit Scheme → Run → Info**, set **Build Configuration** to **Release**, and build with ⌘B. Only this scheme runs the [installer](scripts/install-release.sh) after a Release build. It may ask for administrator access.
 
-## Why this exists
-When you have a favorite Bluetooth headset or speaker, macOS doesn’t always reconnect it on demand or make it the default output. This tool automates both steps: connect the device and set it as the default output if it’s a Bluetooth device that matches the expected name.
+| Installed link | Target in this checkout |
+| --- | --- |
+| `/usr/local/bin/headcon` | `Release/headcon` |
+| `/usr/local/share/man/man1/headcon.1` | `Release/headcon.1` |
 
-## Features
-- Connect to a Bluetooth device by MAC address
-- Poll with a timeout until the device reports as connected
-- Verify the default output is a Bluetooth device with the expected name
-- Switch the default audio output to the target device when needed
+The installer updates existing symlinks and stops if a regular file occupies either destination. Moving the checkout or deleting `Release/` breaks the links. Rebuild with the **headcon** scheme in Release to recreate them. The **Headcon Release** scheme leaves the links unchanged but can update the executable they point to.
 
-## Requirements
-- macOS with Bluetooth available
-- Xcode (recommended) to build and run
-- Bluetooth permission granted to the app (System Settings → Privacy & Security → Bluetooth)
+## Use the CLI
 
+Run `headcon` in Terminal to choose a paired audio device by number, or enter `q` to cancel. Outside Terminal, Headcon shows a graphical picker when a choice is needed.
 
-## Permissions and notes
-- On first run, macOS may prompt you to allow Bluetooth access for the app/binary. You must allow it for connections to work.
-- If you package this as a sandboxed app, ensure the proper Bluetooth entitlements/usage descriptions.
-- `IOBluetooth` is a legacy framework but remains commonly used on macOS for classic Bluetooth device control. For BLE-only scenarios, `CoreBluetooth` is typical, but audio profiles (A2DP/HFP) are classic Bluetooth and managed at the system level.
+```sh
+headcon -w             # Choose, connect, and remember a device
+headcon --stored       # Check saved settings
+headcon --show         # Show connected devices and the default output
+headcon --disconnect   # Disconnect the current Bluetooth output
+headcon --quiet        # Reconnect the saved device without prompting
+```
 
-## CLI usage
+To skip the picker, use a unique paired name or an address. If the CoreAudio output name differs, specify it with `-o`.
 
-Run `headcon` in Terminal to list paired Bluetooth audio devices. Enter a number and press Return to select a device, or enter `q` to cancel. Explicit targets and quiet mode skip the prompt. Outside Terminal, the graphical picker shows a scrollable list when a choice is needed.
+```sh
+headcon -d "Studio Headphones"
+headcon -m 01:23:45:67:89:AB -o "Studio Audio" -w
+```
 
-- `headcon -w` remembers the selection for future runs.
-- `headcon --disconnect` or `headcon -dc` disconnects only the current Bluetooth output without prompting. If you supply `-d` or `-m`, the current output must match.
-- headcon remembers the last non-Bluetooth output it sees before connecting or disconnecting, even without `-w`. If that output is unavailable, it keeps the current non-Bluetooth output or selects another available non-Bluetooth output.
-- `headcon -d "Headphones"` targets a unique paired name directly.
-- `headcon -m 01:23:45:67:89:AB` targets a paired address directly.
-- Add `-o "Output Name"` to specify the CoreAudio output name.
-- Use `--show` for connected Bluetooth audio devices and the current default output, `--stored` for saved settings, or `--help` for usage.
+Disconnect targets the current Bluetooth output, which may differ from the saved device. Add `-d` or `-m` to require a match. Headcon remembers the last non-Bluetooth output even without `-w` and tries to restore it on disconnect. If unavailable, it keeps or selects another non-Bluetooth output when possible.
 
-After the connection request returns, the CLI waits up to 20 seconds for Bluetooth and another 10 seconds for the audio output. It rechecks connectivity before switching and verifies the default output. A temporary HUD displays “Device name connected” or “Connection Failed” for 1.5 seconds. Details are logged to `~/Library/Logs/headcon.log`.
+Run `headcon --help` or `man headcon` for the [full command reference](man/headcon.1).
 
-## Apple Shortcuts on macOS
+## Apple Shortcuts
 
-Use the installed Release build. Run `headcon -w` in Terminal to remember your headphones, then check the saved address with `headcon --stored`.
+Install the CLI and run `headcon -w` once. In Shortcuts, create a **Run Shell Script** action using **zsh** for each shortcut. The [Shortcuts folder](Shortcuts/) contains both commands.
 
-Create two shortcuts in the Shortcuts app. Add **Run Shell Script** to each, select **zsh**, and paste the corresponding line. The same commands are in the project's `Shortcuts/` folder.
-
-| Shortcut name | Shell script |
-|---|---|
+| Shortcut | Shell command |
+| --- | --- |
 | Headcon Connect | `/usr/local/bin/headcon --quiet` |
 | Headcon Disconnect | `/usr/local/bin/headcon --quiet --disconnect` |
 
-If prompted, allow running scripts in Shortcuts settings and grant Bluetooth access. Add **Show Result** to display the command output, or pass it to the next action.
+Allow scripts and Bluetooth access if prompted. Quiet mode suppresses the picker, progress messages, and status overlay. Errors go to standard error and return a nonzero exit status.
 
-Connect uses the saved address. Disconnect targets only the current Bluetooth output and restores the previous non-Bluetooth output. To require the same device, append `-d "Studio Headphones"` or `-m 01:23:45:67:89:AB` to both commands. Quiet mode (`--quiet` or `-q`) skips the picker, progress messages, and status overlay. Errors go to standard error and stop the shell action.
+## Troubleshooting
 
-## Original standalone Swift example
-
-This older example illustrates the underlying APIs. See `headcon/main.swift` for the current CLI and its connection checks.
-
-```swift
-import Foundation
-import IOBluetooth
-import CoreAudio
-
-// Replace with your device's Bluetooth MAC address and display name
-let deviceAddress = "XX-XX-XX-XX-XX-XX"
-let deviceName = "Your Bluetooth Device Name"
-let connectTimeout: TimeInterval = 20.0
-let pollInterval: TimeInterval = 0.5
-
-func connectBluetoothDevice(addressString: String, timeout: TimeInterval, pollInterval: TimeInterval) -> Bool {
-    guard let btAddress = IOBluetoothDevice.addressStringToDeviceAddress(addressString) else {
-        print("Invalid Bluetooth address format: \(addressString)")
-        return false
-    }
-    guard let device = IOBluetoothDevice(withAddress: &btAddress) else {
-        print("Could not find device with address \(addressString)")
-        return false
-    }
-
-    if device.isConnected() {
-        print("Device \(device.name ?? "Unknown") is already connected.")
-        return true
-    }
-
-    let openResult = device.openConnection()
-    if openResult != kIOReturnSuccess {
-        print("Failed to open connection to \(device.addressString ?? addressString), error: \(openResult)")
-        return false
-    }
-    print("Connecting to \(device.name ?? addressString)...")
-
-    let startTime = Date()
-    while !device.isConnected() {
-        if Date().timeIntervalSince(startTime) > timeout {
-            print("Timeout waiting for device to connect.")
-            device.closeConnection()
-            return false
-        }
-        usleep(useconds_t(pollInterval * 1_000_000))
-    }
-    print("Device connected: \(device.name ?? addressString)")
-    return true
-}
-
-func getAllAudioDevices() -> [AudioDeviceID] {
-    var propertySize: UInt32 = 0
-    var status = AudioObjectGetPropertyDataSize(AudioObjectID(kAudioObjectSystemObject),
-                                                &AudioObjectPropertyAddress(mSelector: kAudioHardwarePropertyDevices,
-                                                                            mScope: kAudioObjectPropertyScopeGlobal,
-                                                                            mElement: kAudioObjectPropertyElementMaster),
-                                                0, nil,
-                                                &propertySize)
-    if status != noErr {
-        return []
-    }
-    let deviceCount = Int(propertySize) / MemoryLayout<AudioDeviceID>.size
-    var devices = [AudioDeviceID](repeating: 0, count: deviceCount)
-    status = AudioObjectGetPropertyData(AudioObjectID(kAudioObjectSystemObject),
-                                        &AudioObjectPropertyAddress(mSelector: kAudioHardwarePropertyDevices,
-                                                                    mScope: kAudioObjectPropertyScopeGlobal,
-                                                                    mElement: kAudioObjectPropertyElementMaster),
-                                        0, nil,
-                                        &propertySize,
-                                        &devices)
-    if status != noErr {
-        return []
-    }
-    return devices
-}
-
-func getDeviceName(_ device: AudioDeviceID) -> String? {
-    var name: CFString = "" as CFString
-    var propertySize = UInt32(MemoryLayout<CFString>.size)
-    var address = AudioObjectPropertyAddress(mSelector: kAudioObjectPropertyName,
-                                             mScope: kAudioObjectPropertyScopeGlobal,
-                                             mElement: kAudioObjectPropertyElementMaster)
-    let status = AudioObjectGetPropertyData(device, &address, 0, nil, &propertySize, &name)
-    if status == noErr {
-        return name as String
-    }
-    return nil
-}
-
-func getDeviceTransportType(_ device: AudioDeviceID) -> UInt32? {
-    var transportType: UInt32 = 0
-    var propertySize = UInt32(MemoryLayout<UInt32>.size)
-    var address = AudioObjectPropertyAddress(mSelector: kAudioDevicePropertyTransportType,
-                                             mScope: kAudioObjectPropertyScopeGlobal,
-                                             mElement: kAudioObjectPropertyElementMaster)
-    let status = AudioObjectGetPropertyData(device, &address, 0, nil, &propertySize, &transportType)
-    if status == noErr {
-        return transportType
-    }
-    return nil
-}
-
-func isDefaultOutput(for expectedName: String) -> Bool {
-    var defaultDeviceID = AudioDeviceID(0)
-    var propertySize = UInt32(MemoryLayout<AudioDeviceID>.size)
-    var address = AudioObjectPropertyAddress(mSelector: kAudioHardwarePropertyDefaultOutputDevice,
-                                             mScope: kAudioObjectPropertyScopeGlobal,
-                                             mElement: kAudioObjectPropertyElementMaster)
-    let status = AudioObjectGetPropertyData(AudioObjectID(kAudioObjectSystemObject),
-                                            &address, 0, nil, &propertySize, &defaultDeviceID)
-    if status != noErr {
-        return false
-    }
-    guard let name = getDeviceName(defaultDeviceID) else {
-        return false
-    }
-
-    guard let transportType = getDeviceTransportType(defaultDeviceID) else {
-        return false
-    }
-
-    let kAudioDeviceTransportTypeBluetooth: UInt32 = {
-        #if os(macOS)
-        if #available(macOS 10.13, *) {
-            return UInt32(kAudioDeviceTransportTypeBluetooth)
-        } else {
-            return FourCharCode("blut")
-        }
-        #else
-        return FourCharCode("blut")
-        #endif
-    }()
-
-    if transportType != kAudioDeviceTransportTypeBluetooth {
-        return false
-    }
-
-    return name == expectedName
-}
-
-func setDefaultOutput(named desiredName: String) -> Bool {
-    let devices = getAllAudioDevices()
-    for device in devices {
-        if let name = getDeviceName(device), name == desiredName {
-            var deviceID = device
-            var address = AudioObjectPropertyAddress(mSelector: kAudioHardwarePropertyDefaultOutputDevice,
-                                                     mScope: kAudioObjectPropertyScopeGlobal,
-                                                     mElement: kAudioObjectPropertyElementMaster)
-            let status = AudioObjectSetPropertyData(AudioObjectID(kAudioObjectSystemObject),
-                                                    &address,
-                                                    0, nil,
-                                                    UInt32(MemoryLayout<AudioDeviceID>.size),
-                                                    &deviceID)
-            if status == noErr {
-                print("Set default audio output to: \(name)")
-                return true
-            } else {
-                print("Failed to set default audio output, error: \(status)")
-                return false
-            }
-        }
-    }
-    print("Could not find audio device named: \(desiredName)")
-    return false
-}
-
-// Main flow
-if connectBluetoothDevice(addressString: deviceAddress, timeout: connectTimeout, pollInterval: pollInterval) {
-    if isDefaultOutput(for: deviceName) {
-        print("Device \(deviceName) is already the default audio output.")
-    } else {
-        if setDefaultOutput(named: deviceName) {
-            print("Default output switched to \(deviceName).")
-        } else {
-            print("Failed to switch default audio output.")
-        }
-    }
-} else {
-    print("Failed to connect to Bluetooth device.")
-}
+- **No devices appear.** Check pairing and **System Settings → Privacy & Security → Bluetooth** for the app running the command.
+- **The wrong device connects.** Check `headcon --stored` and save the correct address with `headcon -m 01:23:45:67:89:AB -w`, substituting your device’s address.
+- **Bluetooth connects but audio stays on the Mac.** Check the output name in **System Settings → Sound → Output** and retry with `-o`. After the connection request returns, the CLI waits up to 20 seconds for Bluetooth and another 10 seconds for the output to appear.
+- **The command fails.** Review `~/Library/Logs/headcon.log`. CLI preferences live in `~/Library/Application Support/headcon/settings.plist`.
