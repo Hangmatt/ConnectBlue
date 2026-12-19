@@ -8,6 +8,16 @@ It uses:
 
 > Platform: macOS
 
+## Desktop widget
+
+On macOS 26.3 or later, run the **HeadconApp** scheme in Xcode and click **Check Bluetooth Access**. Allow Bluetooth access when prompted. Pair your headphones or speakers in System Settings first.
+
+Control-click the desktop, choose **Edit Widgets**, and add Headcon. Control-click the widget and choose **Edit Widget** to select a paired device. Add a separate widget for each device.
+
+Click the widget to toggle the selected connection. **Switch Audio Output** selects that device after connecting. Turning it off leaves routing to macOS, which may switch automatically. **Restore Previous Output** reselects the non-Bluetooth output remembered at connection time if the headphones were still the active output when disconnected. Both options default to on. Widget choices are independent of CLI settings.
+
+External connection changes appear on the next WidgetKit refresh. Each click checks the current connection before acting.
+
 ## Why this exists
 When you have a favorite Bluetooth headset or speaker, macOS doesn’t always reconnect it on demand or make it the default output. This tool automates both steps: connect the device and set it as the default output if it’s a Bluetooth device that matches the expected name.
 

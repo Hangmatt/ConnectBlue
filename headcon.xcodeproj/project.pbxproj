@@ -11,7 +11,18 @@
 		7B23609A2F7BB653003BAADD /* IOBluetooth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7BED6B162E7D6E110059D09D /* IOBluetooth.framework */; };
 		7B2360A32F7BBBF6003BAADD /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7B2360A22F7BBBF6003BAADD /* WidgetKit.framework */; };
 		7B2360A52F7BBBF6003BAADD /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7B2360A42F7BBBF6003BAADD /* SwiftUI.framework */; };
+		AC0000000000000000000008 /* headcon WidgetExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 7B2360A12F7BBBF6003BAADD /* headcon WidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AC000000000000000000000B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7BED6B032E7D6CB40059D09D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7B2360A02F7BBBF6003BAADD;
+			remoteInfo = "headcon WidgetExtension";
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
 		7BED6B092E7D6CB40059D09D /* CopyFiles */ = {
@@ -22,6 +33,17 @@
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 1;
+		};
+		AC0000000000000000000003 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				AC0000000000000000000008 /* headcon WidgetExtension.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
@@ -34,6 +56,7 @@
 		7B8E6D4A2E9123FF001DE0EB /* README.md */ = {isa = PBXFileReference; explicitFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		7BED6B162E7D6E110059D09D /* IOBluetooth.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOBluetooth.framework; path = System/Library/Frameworks/IOBluetooth.framework; sourceTree = SDKROOT; };
 		7BED6B182E7D6E220059D09D /* CoreAudio.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreAudio.framework; path = System/Library/Frameworks/CoreAudio.framework; sourceTree = SDKROOT; };
+		AC0000000000000000000006 /* Headcon.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Headcon.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -58,6 +81,16 @@
 		7BED6B0D2E7D6CB40059D09D /* headcon */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = headcon;
+			sourceTree = "<group>";
+		};
+		AC0000000000000000000005 /* Host */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Host;
+			sourceTree = "<group>";
+		};
+		AC0000000000000000000007 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -87,6 +120,9 @@
 		7BED6B022E7D6CB40059D09D = {
 			isa = PBXGroup;
 			children = (
+				AC0000000000000000000005 /* Host */,
+				AC0000000000000000000007 /* Shared */,
+				AC0000000000000000000006 /* Headcon.app */,
 				7B17A35530D6DDC900C06B9A /* fn-toggle 2.sh */,
 				7BED6B0D2E7D6CB40059D09D /* headcon */,
 				7B2360A62F7BBBF6003BAADD /* headcon Widget */,
@@ -125,6 +161,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				7B2360A62F7BBBF6003BAADD /* headcon Widget */,
+				AC0000000000000000000007 /* Shared */,
 			);
 			name = "headcon WidgetExtension";
 			packageProductDependencies = (
@@ -147,6 +184,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				7BED6B0D2E7D6CB40059D09D /* headcon */,
+				AC0000000000000000000007 /* Shared */,
 			);
 			name = headcon;
 			packageProductDependencies = (
@@ -154,6 +192,26 @@
 			productName = headcon;
 			productReference = 7B64EB732EEEE53F0058030A /* headcon */;
 			productType = "com.apple.product-type.tool";
+		};
+		AC0000000000000000000000 /* HeadconApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AC0000000000000000000001 /* Build configuration list for PBXNativeTarget "HeadconApp" */;
+			buildPhases = (
+				AC0000000000000000000002 /* Sources */,
+				AC0000000000000000000003 /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AC0000000000000000000004 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				AC0000000000000000000005 /* Host */,
+			);
+			name = HeadconApp;
+			productName = Headcon;
+			productReference = AC0000000000000000000006 /* Headcon.app */;
+			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
@@ -190,6 +248,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
+				AC0000000000000000000000 /* HeadconApp */,
 				7BED6B0A2E7D6CB40059D09D /* headcon */,
 				7B2360A02F7BBBF6003BAADD /* headcon WidgetExtension */,
 			);
@@ -221,7 +280,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AC0000000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AC0000000000000000000004 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7B2360A02F7BBBF6003BAADD /* headcon WidgetExtension */;
+			targetProxy = AC000000000000000000000B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		7B2360B42F7BBBF8003BAADD /* Debug */ = {
@@ -235,7 +309,8 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = TDAW6DUT5V;
-				ENABLE_APP_SANDBOX = NO;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
 				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
@@ -246,6 +321,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "headcon Widget/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "headcon Widget";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Headcon needs Bluetooth access to list and connect paired audio devices.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -254,7 +330,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.3;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.hangmatt.headcon-Widget";
+				PRODUCT_BUNDLE_IDENTIFIER = com.hangmatt.headcon.app.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
@@ -283,7 +359,8 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = TDAW6DUT5V;
-				ENABLE_APP_SANDBOX = NO;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
 				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
@@ -294,6 +371,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "headcon Widget/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "headcon Widget";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Headcon needs Bluetooth access to list and connect paired audio devices.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -302,7 +380,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.3;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.hangmatt.headcon-Widget";
+				PRODUCT_BUNDLE_IDENTIFIER = com.hangmatt.headcon.app.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
@@ -533,6 +611,36 @@
 			};
 			name = Release;
 		};
+		AC0000000000000000000009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Headcon needs Bluetooth access to list and connect paired audio devices.";
+				MACOSX_DEPLOYMENT_TARGET = 26.3;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hangmatt.headcon.app;
+				PRODUCT_NAME = Headcon;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AC000000000000000000000A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Headcon needs Bluetooth access to list and connect paired audio devices.";
+				MACOSX_DEPLOYMENT_TARGET = 26.3;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hangmatt.headcon.app;
+				PRODUCT_NAME = Headcon;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -559,6 +667,15 @@
 			buildConfigurations = (
 				7BED6B132E7D6CB40059D09D /* Debug */,
 				7BED6B142E7D6CB40059D09D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AC0000000000000000000001 /* Build configuration list for PBXNativeTarget "HeadconApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AC0000000000000000000009 /* Debug */,
+				AC000000000000000000000A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

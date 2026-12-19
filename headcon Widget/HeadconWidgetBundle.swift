@@ -12,6 +12,5 @@ import SwiftUI
 struct HeadconWidgetBundle: WidgetBundle {
     var body: some Widget {
         HeadconWidget()
-        HeadconWidgetControl()
     }
 }

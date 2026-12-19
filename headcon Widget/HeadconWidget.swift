@@ -1,68 +1,114 @@
-//
-//  HeadconWidget.swift
-//  headcon Widget
-//
-//  Created by Matthijs on 31/03/2026.
-//
-
-import WidgetKit
+import AppIntents
+import CoreBluetooth
+import IOBluetooth
 import SwiftUI
+import WidgetKit
+
+struct DeviceEntry: TimelineEntry {
+    let date = Date()
+    let configuration: ConfigurationAppIntent
+    let connected: Bool
+    let notice: LocalizedStringResource?
+    let available: Bool
+
+    init(_ configuration: ConfigurationAppIntent, preview: Bool = false) {
+        self.configuration = configuration
+        if preview {
+            connected = true
+            notice = nil
+            available = false
+            return
+        }
+        let device = pairedAudioDevices().first {
+            normalized($0.addressString ?? "") == configuration.device?.id
+        }
+        connected = device?.isConnected() == true
+        let powered = device != nil && IOBluetoothHostController.default()?.powerState == kBluetoothHCIPowerStateON
+        available = powered
+        if CBManager.authorization != .allowedAlways {
+            notice = "Open Headcon to allow Bluetooth"
+        } else if configuration.device == nil {
+            notice = "Choose a device in Edit Widget"
+        } else if device != nil && !powered {
+            notice = "Turn on Bluetooth"
+        } else if let id = configuration.device?.id, device != nil {
+            notice = DeviceController.failure(for: id, connected: connected)?.message
+        } else {
+            notice = "Device unavailable"
+        }
+    }
+}
 
 struct Provider: AppIntentTimelineProvider {
-    func placeholder(in context: Context) -> SimpleEntry {
-        SimpleEntry(date: Date(), configuration: ConfigurationAppIntent())
+    func placeholder(in context: Context) -> DeviceEntry {
+        DeviceEntry(ConfigurationAppIntent(), preview: true)
     }
 
-    func snapshot(for configuration: ConfigurationAppIntent, in context: Context) async -> SimpleEntry {
-        SimpleEntry(date: Date(), configuration: configuration)
-    }
-    
-    func timeline(for configuration: ConfigurationAppIntent, in context: Context) async -> Timeline<SimpleEntry> {
-        var entries: [SimpleEntry] = []
-
-        // Generate a timeline consisting of five entries an hour apart, starting from the current date.
-        let currentDate = Date()
-        for hourOffset in 0 ..< 5 {
-            let entryDate = Calendar.current.date(byAdding: .hour, value: hourOffset, to: currentDate)!
-            let entry = SimpleEntry(date: entryDate, configuration: configuration)
-            entries.append(entry)
-        }
-
-        return Timeline(entries: entries, policy: .atEnd)
+    func snapshot(for configuration: ConfigurationAppIntent, in context: Context) async -> DeviceEntry {
+        DeviceEntry(configuration, preview: context.isPreview)
     }
 
-//    func relevances() async -> WidgetRelevances<ConfigurationAppIntent> {
-//        // Generate a list containing the contexts this widget is relevant in.
-//    }
+    func timeline(for configuration: ConfigurationAppIntent, in context: Context) async -> Timeline<DeviceEntry> {
+        Timeline(entries: [DeviceEntry(configuration)], policy: .after(.now.addingTimeInterval(300)))
+    }
 }
 
-struct SimpleEntry: TimelineEntry {
-    let date: Date
-    let configuration: ConfigurationAppIntent
-}
-
-struct HeadconWidgetEntryView : View {
-    var entry: Provider.Entry
+struct HeadconWidgetEntryView: View {
+    let entry: DeviceEntry
 
     var body: some View {
-        VStack {
-            Text("Time:")
-            Text(entry.date, style: .time)
-
-            Text("Sound Device Output:")
-            Text(entry.configuration.soundDeviceOutput)
+        if entry.available, let device = entry.configuration.device {
+            Button(intent: ToggleDevice(device: device, configuration: entry.configuration)) {
+                face
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(entry.connected ? Text("Disconnect") : Text("Connect"))
+        } else {
+            face
         }
+    }
+
+    private var face: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            HStack {
+                Image(systemName: "headphones")
+                    .font(.title)
+                Spacer()
+                Image(systemName: "power.circle.fill")
+                    .font(.title2)
+                    .foregroundStyle(entry.connected ? Color.green : Color.secondary)
+            }
+            .accessibilityHidden(true)
+            Spacer(minLength: 0)
+            if let device = entry.configuration.device {
+                Text(verbatim: device.name).font(.headline).lineLimit(2)
+            } else {
+                Text("Headcon").font(.headline)
+            }
+            if entry.available || entry.connected {
+                Text(entry.connected ? "Connected" : "Disconnected")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            if let notice = entry.notice {
+                Text(notice).font(.caption).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
     }
 }
 
 struct HeadconWidget: Widget {
-    let kind: String = "headcon_widget"
-
     var body: some WidgetConfiguration {
-        AppIntentConfiguration(kind: kind, intent: ConfigurationAppIntent.self, provider: Provider()) { entry in
+        AppIntentConfiguration(kind: "headcon_widget", intent: ConfigurationAppIntent.self, provider: Provider()) { entry in
             HeadconWidgetEntryView(entry: entry)
                 .containerBackground(.fill.tertiary, for: .widget)
         }
+        .configurationDisplayName("Headcon")
+        .description("Connect or disconnect a paired Bluetooth audio device.")
+        .supportedFamilies([.systemSmall, .systemMedium])
+        .contentMarginsDisabled()
     }
 }
-
